@@ -1,0 +1,75 @@
+name: Autograding Tests
+'on':
+- push
+- repository_dispatch
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: CPP Test - Zadanie 1
+      id: test-zadanie-1
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Test case
+        timeout: 10
+        max-score: 1
+        setup-command: make -i zad1
+        command: make -C tests/zad1 test
+        working-directory: tests/zad1
+    - name: CPP Test - Zadanie 2
+      id: test-zadanie-2
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Test case
+        timeout: 10
+        max-score: 1
+        setup-command: make -i zad2
+        command: make -C tests/zad2 test
+        working-directory: tests/zad2
+    - name: CPP Test - Zadanie 3
+      id: test-zadanie-3
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Test case
+        timeout: 10
+        max-score: 1
+        setup-command: make -i zad3
+        command: make -C tests/zad3 test
+        working-directory: tests/zad3
+    - name: CPP Test - Zadanie 4
+      id: test-zadanie-4
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Test case
+        timeout: 10
+        max-score: 1
+        setup-command: make -i zad4
+        command: make -C tests/zad4 test
+        working-directory: tests/zad4
+    - name: CPP Test - Zadanie 5
+      id: test-zadanie-5
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Test case
+        timeout: 10
+        max-score: 1
+        setup-command: make -i zad5
+        command: make -C tests/zad5 test
+        working-directory: tests/zad5
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        TEST-ZADANIE-1_RESULTS: "${{steps.test-zadanie-1.outputs.result}}"
+        TEST-ZADANIE-2_RESULTS: "${{steps.test-zadanie-2.outputs.result}}"
+        TEST-ZADANIE-3_RESULTS: "${{steps.test-zadanie-3.outputs.result}}"
+        TEST-ZADANIE-4_RESULTS: "${{steps.test-zadanie-4.outputs.result}}"
+        TEST-ZADANIE-5_RESULTS: "${{steps.test-zadanie-5.outputs.result}}"
+      with:
+        runners: test-zadanie-1,test-zadanie-2,test-zadanie-3,test-zadanie-4,test-zadanie-5

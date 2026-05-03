@@ -1,0 +1,65 @@
+name: Autograding Tests
+on:
+- push
+- repository_dispatch
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: Python Test - Zadanie 1
+      id: test-zadanie-1
+      uses: rlalik/autograding-python-grader@gcc
+      with:
+        timeout: 10
+        max-score: 1
+        setup-command: make -i zad1
+        working-directory: tests/zad1
+    - name: Python Test - Zadanie 2
+      id: test-zadanie-2
+      uses: rlalik/autograding-python-grader@gcc
+      with:
+        timeout: 10
+        max-score: 1
+        setup-command: make -i zad2
+        working-directory: tests/zad2
+    - name: Python Test - Zadanie 3
+      id: test-zadanie-3
+      uses: rlalik/autograding-python-grader@gcc
+      with:
+        timeout: 10
+        max-score: 1
+        setup-command: make -i zad3
+        working-directory: tests/zad3
+    - name: Python Test - Zadanie 4
+      id: test-zadanie-4
+      uses: rlalik/autograding-python-grader@gcc
+      with:
+        timeout: 10
+        max-score: 1
+        setup-command: make -i zad4
+        working-directory: tests/zad4
+    - name: Python Test - Zadanie 5
+      id: test-zadanie-5
+      uses: rlalik/autograding-python-grader@gcc
+      with:
+        timeout: 10
+        max-score: 1
+        setup-command: make -i zad5
+        working-directory: tests/zad5
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        TEST-ZADANIE-1_RESULTS: "${{steps.test-zadanie-1.outputs.result}}"
+        TEST-ZADANIE-2_RESULTS: "${{steps.test-zadanie-2.outputs.result}}"
+        TEST-ZADANIE-3_RESULTS: "${{steps.test-zadanie-3.outputs.result}}"
+        TEST-ZADANIE-4_RESULTS: "${{steps.test-zadanie-4.outputs.result}}"
+        TEST-ZADANIE-5_RESULTS: "${{steps.test-zadanie-5.outputs.result}}"
+      with:
+        runners: test-zadanie-1,test-zadanie-2,test-zadanie-3,test-zadanie-4,test-zadanie-5
