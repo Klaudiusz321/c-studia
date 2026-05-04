@@ -46,19 +46,32 @@ public:
     }
 
     // --- 3 Metody strategii ---
+    
+    /**
+     * @brief Zwraca obliczony zysk kapitalu pomnozonego o podana rate (2%)
+     */
     double conservative(double capital) const {
         return capital * 1.02; // 2% zysku
     }
 
+    /**
+     * @brief Zwraca obliczony zysk kapitalu pomnozonego o podana rate (6%)
+     */
     double balanced(double capital) const {
         return capital * 1.06; // 6% zysku
     }
 
+    /**
+     * @brief Zwraca obliczony zysk kapitalu pomnozonego o podana rate (12%)
+     */
     double aggressive(double capital) const {
         return capital * 1.12; // 12% zysku
     }
 
-    // Metoda wybierająca strategię z tablicy
+    /**
+     * @brief Metoda wybierajaca wezwana referencje operacji za pomoca operatora tablicowego oraz wbudowanej walidacji błedow - z uzyciem tzw. pointer-to-member-function z macierzy.
+     * Uzywajac zapisu (this->*ZMIENNAWPROWADZONA)(Parametr), mozemy wyegzekwowac dana logike podana z zewn. 
+     */
     double invest(int strategyId, double capital) const {
         // Obsługa błędów, by uniknąć wyjścia poza tablicę
         if (strategyId < 0 || strategyId > 2) {
@@ -69,7 +82,10 @@ public:
         return (this->*strategies[strategyId])(capital);
     }
 
-    // Metoda zadana jako "callback"
+    /**
+     * @brief "The Callback Function" (Sygnal Zwrotny) - jedna z najpopularniejszych rzeczy jako wzorce na kolokatach.
+     * Funkcja w parametrze przyjmuje inną FUNKCJĘ jako całościowy "delegowany parametr pointerowy".  Przykład użycia: `myBank.simulate(100.00, &Bank::balanced)` - bez nawiasow na koncu wywowolywanej funckji. 
+     */
     double simulate(double capital, double (Bank::*strategy)(double) const) {
         // Wywołuje przekazany wskaźnik na metodę na rzecz naszego obiektu (this)
         return (this->*strategy)(capital);

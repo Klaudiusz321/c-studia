@@ -24,12 +24,31 @@
 // //Pierwsze zadanie 
 #include<iostream>
 
+/**
+ * @brief Zamienia dwie wartosci zmiennych miejscami uzywajac typowej operacji na dwoch referencjach.
+ * 
+ * Do uzycia gdy potrzebujesz np. swap_values(a, b). 
+ * Po wywolaniu, zmienna a bedzie miala wartosc b, a zmienna b wartosc a.
+ * 
+ * @param x Referencja na pierwsza liczbe (np. &a)
+ * @param y Referencja na druga liczbe  (np. &b)
+ */
 void swap_values(int& x, int& y){
         int c;
         c = x;
         x = y;
         y =c;
     }
+
+/**
+ * @brief Zamienia to na co wskazuja dwa wskazniki.
+ * 
+ * Do uzycia gdy chcesz przepiac wskazniki miedzy soba, tak aby wskaznik A wskazywal tam gdzie celowal wskaznik B i na odwrot: swap_pointers(pa, pb).
+ * Zmieniaja sie wylacznie adresy zapisane we wskaznikach, a nie wartosci docelowe samych zmiennych w pamieci.
+ * 
+ * @param px Referencja do wskaznika typu int (*&)
+ * @param py Referencja do wskaznika typu int (*&)
+ */
 void swap_pointers(int*& px, int*& py) {
     int* pc; 
     pc = px;

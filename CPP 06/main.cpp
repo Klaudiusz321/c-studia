@@ -26,6 +26,9 @@ struct Book {
     string authorLastName;
     int year;
 
+    /**
+     * @brief Wydrukowanie struktury w przejrzysty na terminal wyznaczony na cout uzywajac wlasciwosci obecnego elementu
+     */
     void print() const {
         cout << "ID: " << id << " | Tytul: " << title 
              << " | Autor: " << authorFirstName << " " << authorLastName 
@@ -42,7 +45,14 @@ enum class Field {
     Year
 };
 
-// Funkcja sortująca po wektorze i wybranym enumeratorze
+/**
+ * @brief Uniwersalna funkcja sortujaca, ktora modyfikuje z pamieci referencyjnej oryginalny wektor
+ * w zaleznosci od wybranego filtru wejsciowego z klasy Enum. Wykorzystuje funkcje sort z <algorithm> 
+ * ze specjalnie stargetowana funkcja-lambda
+ * 
+ * @param books Referencja modyfikujaca glownego wektora (std::vector) przechowujacego ksiazki
+ * @param field Wartosc enumeratora np. (Field::Year) decydujaca o konkretnym polu uzytym w lambdzie `<`
+ */
 void sortBooks(vector<Book>& books, Field field) {
     switch (field) {
         case Field::ID:
